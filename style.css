@@ -419,3 +419,22 @@ footer a:hover {
 .back-link:hover {
   text-decoration: underline;
 }
+
+/* Responsive hero: keep navigation and icons inside narrow viewports. */
+.hero__content { width: 100%; min-width: 0; }
+.hero__nav { flex-wrap: wrap; max-width: 100%; }
+.hero__nav .hero__link { white-space: nowrap; }
+@media (max-width: 600px) {
+  .hero { height: auto; min-height: 100vh; min-height: 100svh; }
+  .hero__content { padding: 1.5rem 1rem; }
+  .hero__content h1 { font-size: clamp(1.8rem, 8.5vw, 2.8rem); }
+  .hero__content h3 { font-size: clamp(1rem, 4.8vw, 1.2rem); }
+  .hero__icons { gap: clamp(.4rem, 3vw, .9rem); max-width: 100%; flex-wrap: wrap; }
+  .hero__icons .icon { width: 2.6rem; height: 2.6rem; font-size: 1.3rem; }
+  .hero__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem .4rem; width: 100%; max-width: 420px; }
+  .hero__nav .hero__link { font-size: clamp(.75rem, 3.5vw, .95rem); white-space: normal; }
+  .about-me .container, .skills .container, .certificates .container, .in_practice .container, .projects .container { padding-inline: 1rem; }
+  .filter-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .filter-btn { margin: 0; }
+  .project-item { width: calc(50% - 10px); }
+}
